@@ -1,0 +1,169 @@
+{
+  "info": {
+    "name": "Meme Coin Aggregator API",
+    "description": "API collection for the Meme Coin Token Aggregation Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
+        },
+        "description": "Check if the service is running"
+      }
+    },
+    {
+      "name": "Get Tokens List",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tokens?limit=20&sort=volume&timeframe=1h",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tokens"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "20",
+              "description": "Number of tokens per page (max 100)"
+            },
+            {
+              "key": "cursor",
+              "value": "",
+              "description": "Pagination cursor (base64 encoded)",
+              "disabled": true
+            },
+            {
+              "key": "sort",
+              "value": "volume",
+              "description": "Sort by: volume, price_change, market_cap"
+            },
+            {
+              "key": "timeframe",
+              "value": "1h",
+              "description": "Timeframe: 1h, 24h, 7d"
+            }
+          ]
+        },
+        "description": "Get paginated list of aggregated tokens with optional filtering and sorting"
+      }
+    },
+    {
+      "name": "Get Tokens - Sorted by Price Change",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tokens?limit=10&sort=price_change&timeframe=24h",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tokens"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "10"
+            },
+            {
+              "key": "sort",
+              "value": "price_change"
+            },
+            {
+              "key": "timeframe",
+              "value": "24h"
+            }
+          ]
+        },
+        "description": "Get tokens sorted by price change"
+      }
+    },
+    {
+      "name": "Get Tokens - Sorted by Market Cap",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/tokens?limit=10&sort=market_cap&timeframe=7d",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tokens"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "10"
+            },
+            {
+              "key": "sort",
+              "value": "market_cap"
+            },
+            {
+              "key": "timeframe",
+              "value": "7d"
+            }
+          ]
+        },
+        "description": "Get tokens sorted by market cap"
+      }
+    },
+    {
+      "name": "Get Token by Address",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/token/So11111111111111111111111111111111111111112",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "token", "So11111111111111111111111111111111111111112"]
+        },
+        "description": "Get merged token data for a specific token address (Wrapped SOL example)"
+      }
+    },
+    {
+      "name": "Get Token - BONK",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/token/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "token", "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"]
+        },
+        "description": "Get BONK token data"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('Status code is 200', function () {",
+          "    pm.response.to.have.status(200);",
+          "});",
+          "",
+          "pm.test('Response is JSON', function () {",
+          "    pm.response.to.be.json;",
+          "});"
+        ]
+      }
+    }
+  ]
+}
