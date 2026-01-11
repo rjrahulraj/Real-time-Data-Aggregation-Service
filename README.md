@@ -313,6 +313,3 @@ curl "http://localhost:3000/api/token/So1111111111111111111111111111111111111111
 curl "http://localhost:3000/api/health"
 ```
 
-## 📄 License
-
-MIT

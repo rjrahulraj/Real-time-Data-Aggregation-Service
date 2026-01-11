@@ -5,7 +5,7 @@ import { aggregateTokens } from './services/aggregator.service';
 
 async function main(): Promise<void> {
   console.log('='.repeat(50));
-  console.log('🚀 Meme Coin Aggregator Service Starting...');
+  console.log('🚀 Real Time Data Aggregator Service Starting...');
   console.log('='.repeat(50));
 
   // Create Express app and HTTP server
@@ -27,11 +27,11 @@ async function main(): Promise<void> {
   // Start HTTP server
   httpServer.listen(config.port, () => {
     console.log('='.repeat(50));
-    console.log(`✅ Server running on http://localhost:${config.port}`);
-    console.log(`📡 WebSocket available on ws://localhost:${config.port}`);
-    console.log(`⏱️  Polling interval: ${config.pollIntervalMs}ms`);
-    console.log(`💾 Cache TTL: ${config.cacheTtl}s`);
-    console.log(`📊 Update threshold: ${config.wsRateThresholdPercent}%`);
+    console.log(`Server running on http://localhost:${config.port}`);
+    console.log(`WebSocket available on ws://localhost:${config.port}`);
+    console.log(`Polling interval: ${config.pollIntervalMs}ms`);
+    console.log(`Cache TTL: ${config.cacheTtl}s`);
+    console.log(`Update threshold: ${config.wsRateThresholdPercent}%`);
     console.log('='.repeat(50));
   });
 
