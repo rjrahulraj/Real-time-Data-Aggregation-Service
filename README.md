@@ -6,41 +6,41 @@ A real-time data aggregation service for Solana meme coin tokens. Aggregates dat
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                          Meme Coin Aggregator Service                        │
+│                          Meme Coin Aggregator Service                       │
 ├─────────────────────────────────────────────────────────────────────────────┤
-│                                                                              │
+│                                                                             │
 │   ┌──────────────┐    ┌──────────────┐                                      │
 │   │  DexScreener │    │   Jupiter    │     Upstream DEX APIs                │
 │   │     API      │    │     API      │                                      │
 │   └──────┬───────┘    └──────┬───────┘                                      │
-│          │                   │                                               │
+│          │                   │                                              │
 │          └─────────┬─────────┘                                              │
-│                    │                                                         │
-│                    ▼                                                         │
+│                    │                                                        │
+│                    ▼                                                        │
 │   ┌────────────────────────────────┐                                        │
 │   │     🔄 Aggregator Service      │  ← Merges & normalizes tokens          │
 │   │   (merge by address/ticker)   │                                         │
 │   └────────────────┬───────────────┘                                        │
-│                    │                                                         │
-│                    ▼                                                         │
+│                    │                                                        │
+│                    ▼                                                        │
 │   ┌────────────────────────────────┐                                        │
 │   │      💾 Cache Service          │  ← Redis (or in-memory fallback)       │
 │   │   TTL: 30s (configurable)     │                                         │
 │   └────────────────┬───────────────┘                                        │
-│                    │                                                         │
+│                    │                                                        │
 │        ┌───────────┴───────────┐                                            │
-│        │                       │                                             │
-│        ▼                       ▼                                             │
+│        │                       │                                            │
+│        ▼                       ▼                                            │
 │   ┌──────────┐          ┌───────────────┐                                   │
-│   │ 🌐 REST  │          │  📡 WebSocket │                                   │
+│   │ 🌐 REST  │          │  📡 WebSocket │                                    │
 │   │   API    │          │   (Socket.io) │                                   │
 │   └──────────┘          └───────────────┘                                   │
-│                                                                              │
+│                                                                             │
 │   ┌────────────────────────────────┐                                        │
 │   │      ⏱️ Poller Scheduler       │  ← Polls every 5s (configurable)       │
 │   │  (exponential backoff + jitter)│                                        │
 │   └────────────────────────────────┘                                        │
-│                                                                              │
+│                                                                             │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -304,10 +304,11 @@ Use the included Postman collection (`postman_collection.json`) or curl:
 
 ```bash
 # Get tokens
+curl "http://localhost:3000/api/tokens"
 curl "http://localhost:3000/api/tokens?limit=5&sort=volume"
 
 # Get specific token
-curl "http://localhost:3000/api/token/So11111111111111111111111111111111111111112"
+curl "http://localhost:3000/api/token/85ymfLLfeyYA9wV1PorpLBW1pprWfPgnm3cMEx5ppump"
 
 # Health check
 curl "http://localhost:3000/api/health"
